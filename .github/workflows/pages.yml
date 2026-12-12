@@ -23,14 +23,14 @@ jobs:
           ruby-version: '4.0.10'
           bundler-cache: true
       - name: Build with the course Jekyll bundle
-        run: bundle exec jekyll build --trace
+        run: bundle exec jekyll build --trace --destination "$RUNNER_TEMP/lab6-pages"
         env:
           JEKYLL_ENV: production
           # Authenticate repository metadata without sending the Actions token to Gists.
           OCTOKIT_ACCESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: ${{ runner.temp }}/lab6-pages
 
   deploy:
     needs: build

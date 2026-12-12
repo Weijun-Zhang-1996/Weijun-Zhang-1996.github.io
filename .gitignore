@@ -11,8 +11,10 @@ __pycache__/
 .ipynb_checkpoints
 .DS_Store
 
-# Jekyll build output and local Bundler data
+# PrairieLearn reads the committed snapshot. Stage reviewed refreshes with git add -f -- _site.
 /_site/
+
+# Local Jekyll and Bundler caches
 /.jekyll-cache/
 /.jekyll-metadata
 /.sass-cache/

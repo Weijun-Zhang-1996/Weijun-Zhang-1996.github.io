@@ -118,6 +118,9 @@ defaults:
 ### Exclude from processing ###
 ## Add yours here if you have other stuff in your github.io page!!!**
 exclude:
+  - _site
+  - Gemfile
+  - Gemfile.lock
   - README.md
   - README.md~
   - CONTRIBUTING.md
