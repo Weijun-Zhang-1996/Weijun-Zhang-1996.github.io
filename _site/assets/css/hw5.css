@@ -1,0 +1,28 @@
+.hw5-chart {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#hw5-country-control select {
+  margin: .35rem .5rem;
+  padding: .25rem;
+}
+
+#hw5-country-control select:focus-visible,
+.hw5-chart [tabindex]:focus-visible,
+#hw5-annual-table caption:focus-visible,
+#hw5-shapes-table caption:focus-visible {
+  outline: 3px solid #174882;
+  outline-offset: 3px;
+}
+
+#hw5-annual-table, #hw5-shapes-table {
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+#hw5-annual-table :is(th, td), #hw5-shapes-table :is(th, td) {
+  padding: .2rem .75rem;
+  border-bottom: 1px solid #888;
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<!--
+  portfolYOU Jekyll theme by Youssef Raafat
+  Free for personal and commercial use under the MIT license
+  https://github.com/YoussefRaafatNasry/portfolYOU
+  Updates for JPN Fall 2024
+  FALL2024ID8229
+-->
+
+<html lang="en" class="h-100">
+
+<head>
+
+
+
+
+
+
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UFO Sighting Reports">
+  <meta property="og:description" content="Annual reporting patterns and a country-by-country comparison of reported UFO shapes.">
+  <meta property="og:image" content="https://media.tenor.com/8RcIoWTKYR4AAAAe/scuze-corgi.png">
+
+  <title>UFO Sighting Reports</title>
+  <meta name="description" content="Annual reporting patterns and a country-by-country comparison of reported UFO shapes.">
+
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico">
+
+  <!-- Theme style -->
+  <script src="/assets/js/theme.js"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.10.0/css/all.css">
+
+  <!-- Bootstrap CSS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+
+  <!-- Animate CSS CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+
+<body class="h-100 d-flex flex-column">
+
+  <main class="flex-shrink-0 container mt-5">
+    <nav class="navbar navbar-expand-lg navbar-themed">
+
+  <a class="navbar-brand" href="/"><h5><b>IS445 Jekyll Template</b></h5></a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <i class="fas fa-1x fa-bars text-themed"></i>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav ml-auto"><a class="nav-item nav-link active" href="/projects/">Projects</a>
+
+      <a class="nav-item nav-link " href="/about/">About</a>
+
+
+
+      <span id="theme-toggler" class="nav-item nav-link" role="button" onclick="toggleTheme()"></span>
+    </div>
+  </div>
+
+</nav>
+    <div class="col-lg-10 mx-auto mt-5 markdown-body">
+  <link rel="stylesheet" href="/assets/css/hw5.css" />
+
+<h1 id="ufo-sighting-reports">UFO Sighting Reports</h1>
+
+<p>The IS445 UFO dataset contains 80,332 sighting reports. Each record has a sighting timestamp, a submission date, and fields for the reported location and shape. These charts explore when people filed reports and how their descriptions vary across countries.</p>
+
+<h2 id="annual-trends-in-ufo-sighting-reports">Annual trends in UFO sighting reports</h2>
+
+<p>The blue line shows the number of reports filed each year. The horizontal axis uses a temporal encoding so equal distances represent equal periods. Vertical position on a shared quantitative scale makes counts comparable, and the line connects successive years. A single dark blue makes the one series easy to follow against the light background. The tooltip gives the year and exact count. In Python, I checked for exact duplicates, parsed the submission date as month/day/year, excluded invalid or missing submission dates, and counted rows by submission year. The archive starts in March 1998 and ends in May 2014, so I left both partial years out and retained the 15 intervening years. The series peaks at 8,090 reports in 2012, then falls to 7,562 in 2013. These totals reflect records in the archive and can be affected by reporting delays, public attention, and archive coverage. They cannot establish the frequency of UFO activity.</p>
+
+<vegachart id="hw5-annual" class="hw5-chart" schema-url="/assets/json/ufo-annual-reports.json">
+  <p class="hw5-load-status" role="status">Loading the annual chart.</p>
+</vegachart>
+<details>
+  <summary>View the annual counts as a table</summary>
+  <table id="hw5-annual-table">
+    <caption>Reports by submission year, 1999 to 2013</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Reports</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</details>
+
+<h2 id="distribution-of-reported-ufo-shapes-by-country">Distribution of reported UFO shapes by country</h2>
+
+<p>The bars compare the counts of shape labels recorded for the selected country or pooled countries. Shape is nominal, and placing the labels on the vertical axis leaves room to read longer names. Bar length uses a quantitative axis, with the most frequent shapes at the top and ties ordered alphabetically. A single dark teal keeps bar length as the visual cue, and the tooltip gives the country, shape, and exact count. In Python, I normalized case and whitespace, mapped five country codes to country names, and combined “Changed” with “Changing.” I kept the recorded labels “Unknown” and “Other,” excluded missing countries and shapes, and counted reports in each country–shape group over the full dataset window. Only recorded categories appear. The pooled view includes 69,001 reports with both fields. It gives more weight to countries with more reports, so within-country ranks help when comparing descriptions across countries.</p>
+
+<h3 id="filter-by-country">Filter by country</h3>
+
+<p>Use the <strong>Country</strong> menu to choose a country. <strong>All Countries</strong> starts with the pooled counts for all five countries with usable labels. The chart reorders the bars and rescales the horizontal axis to suit the selected subset. This makes smaller subsets easier to read. Switch countries to compare which labels rank highest, and use the tooltip or table to compare exact counts across views.</p>
+
+<div id="hw5-country-control"></div>
+<vegachart id="hw5-shapes" class="hw5-chart" schema-url="/assets/json/ufo-shapes-by-country.json">
+  <p class="hw5-load-status" role="status">Loading the shape chart.</p>
+</vegachart>
+<p id="hw5-shapes-summary" role="status"></p>
+<details>
+  <summary>View the selected shape counts as a table</summary>
+  <table id="hw5-shapes-table">
+    <caption>Reported shape counts</caption>
+    <thead><tr><th scope="col">Reported shape</th><th scope="col">Reports</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</details>
+
+<h2 id="explore-with-maidr">Explore with MAIDR</h2>
+
+<p>Press <strong>Tab</strong> to focus a chart, then use <strong>Left</strong> and <strong>Right</strong> to move through the annual line, or <strong>Up</strong> and <strong>Down</strong> to move through the horizontal bars. <strong>T</strong> toggles text, <strong>S</strong> toggles sonification, and <strong>B</strong> toggles braille. Use <strong>Ctrl+/</strong> for keyboard help. Press <strong>Tab</strong> or <strong>Shift+Tab</strong> to leave the chart. With NVDA, switch to focus mode with <strong>NVDA+Space</strong> if browse mode intercepts chart keys. The data tables also support standard screen reader table navigation. <a href="https://maidr.ai/docs/CONTROLS.html">MAIDR keyboard controls</a>.</p>
+
+<h2 id="data-and-analysis">Data and analysis</h2>
+
+<p><a class="m-1 btn btn-outline-primary btn-2 " href="https://github.com/UIUC-iSchool-DataViz/is445_data/raw/main/ufo-scrubbed-geocoded-time-standardized-00.csv">
+  The Data
+</a>
+<a class="m-1 btn btn-outline-primary btn-2 " href="https://github.com/Weijun-Zhang-1996/Weijun-Zhang-1996.github.io/blob/main/python_notebooks/Workbook.ipynb">
+  The Analysis
+</a></p>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5.33.1/build/vega.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.23.0/build/vega-lite.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.29.0/build/vega-embed.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/maidr@5.0.0/dist/maidr.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/maidr@5.0.0/dist/vegalite.js"></script>
+
+
+</div>
+  </main>
+  <footer class="mt-auto py-3 text-center">
+
+  <small class="text-muted mb-2">
+    <i class="fas fa-code"></i> with <i class="fas fa-heart"></i>
+    by <strong>A. P. Corgi</strong>
+  </small>
+
+  <div class="container-fluid justify-content-center"><a class="social mx-1"  href="mailto:username@domain.com"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#db4437'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fas fa-envelope fa-1x"></i>
+    </a><a class="social mx-1"  href="https://www.github.com/jnaiman"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#333333'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fab fa-github fa-1x"></i>
+    </a><a class="social mx-1"  href="https://www.twitter.com/your_username"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#1da1f2'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fab fa-twitter fa-1x"></i>
+    </a><a class="social mx-1"  href="https://www.youtube.com/your_channel_name"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#ff0000'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fab fa-youtube fa-1x"></i>
+    </a>
+
+</div>
+
+  Theme by <a href="https://github.com/YoussefRaafatNasry/portfolYOU">portfolYOU</a> and <a href="https://github.com/4dcu-be/4dcu.be">4dcu.be</a>.
+
+
+<!--<small id="attribution">
+    theme <a href="https://github.com/YoussefRaafatNasry/portfolYOU">portfolYOU</a>
+  </small>
+-->
+
+</footer>
+
+
+<!-- Custom page specific js files -->
+
+    <script src='/assets/js/hw5-charts.js' type="text/javascript"></script>
+
+
+
+
+
+  <!-- GitHub Buttons -->
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+<!-- jQuery CDN -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<!-- Popper.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
+
+<!-- Bootstrap JS CDN -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<!-- wow.js CDN & Activation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.js"></script>
+<script> new WOW().init(); </script>
+
+<!-- Initialize all tooltips -->
+<script>
+$(function () {
+    $('[data-toggle="tooltip"]').tooltip()
+})
+</script>
+</body>
+
+<!--
+end of checks! JPN
+-->
+
+</html>
